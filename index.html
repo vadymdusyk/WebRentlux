@@ -447,6 +447,63 @@
             <a class="button-primary" href="#vehicles">Обрати автомобіль</a>
         </div>
     </section>
+
+    <section class="rentlux-feedback" id="feedback" aria-labelledby="feedback-title">
+        <div class="site-container">
+            <div class="rentlux-feedback-heading">
+                <p class="section-label">ЗВОРОТНИЙ ЗВ'ЯЗОК</p>
+                <h2 class="section-title" id="feedback-title">Маєте запитання?</h2>
+                <p class="rentlux-feedback-description">
+                    Залиште повідомлення — наша команда зв'яжеться з вами та допоможе з вибором автомобіля.
+                </p>
+            </div>
+
+            <form class="rentlux-feedback-form grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2" id="feedback-form" novalidate>
+                <div class="rentlux-feedback-field">
+                    <label class="rentlux-feedback-label" for="feedback-name">Ім'я</label>
+                    <input class="rentlux-feedback-control" id="feedback-name" name="name" type="text" autocomplete="name" aria-describedby="feedback-name-error" required>
+                    <p class="rentlux-feedback-error" id="feedback-name-error" aria-live="polite" hidden>Вкажіть, будь ласка, ваше ім'я.</p>
+                </div>
+
+                <div class="rentlux-feedback-field">
+                    <label class="rentlux-feedback-label" for="feedback-email">Email</label>
+                    <input class="rentlux-feedback-control" id="feedback-email" name="email" type="email" autocomplete="email" aria-describedby="feedback-email-error" required>
+                    <p class="rentlux-feedback-error" id="feedback-email-error" aria-live="polite" hidden>Вкажіть коректну адресу email.</p>
+                </div>
+
+                <div class="rentlux-feedback-field">
+                    <label class="rentlux-feedback-label" for="feedback-phone">Телефон</label>
+                    <input class="rentlux-feedback-control" id="feedback-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="feedback-phone-error" required>
+                    <p class="rentlux-feedback-error" id="feedback-phone-error" aria-live="polite" hidden>Вкажіть, будь ласка, номер телефону.</p>
+                </div>
+
+                <div class="rentlux-feedback-field">
+                    <label class="rentlux-feedback-label" for="feedback-message">Повідомлення</label>
+                    <textarea class="rentlux-feedback-control rentlux-feedback-message" id="feedback-message" name="message" rows="5" aria-describedby="feedback-message-error" required></textarea>
+                    <p class="rentlux-feedback-error" id="feedback-message-error" aria-live="polite" hidden>Введіть текст повідомлення.</p>
+                </div>
+
+                <div class="rentlux-feedback-consent">
+                    <input class="rentlux-feedback-checkbox" id="feedback-privacy" name="privacy-consent" type="checkbox" value="accepted" aria-describedby="feedback-privacy-error" required>
+                    <label class="rentlux-feedback-consent-label" for="feedback-privacy">
+                        Я погоджуюся на обробку моїх персональних даних для відповіді на це звернення.
+                    </label>
+                    <p class="rentlux-feedback-error" id="feedback-privacy-error" aria-live="polite" hidden>Потрібна ваша згода на обробку даних.</p>
+                </div>
+
+                <button class="rentlux-feedback-submit md:justify-self-end" type="submit">Надіслати</button>
+            </form>
+
+            <dialog class="rentlux-feedback-dialog" id="feedback-success-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-dialog-title">
+                <div class="rentlux-feedback-dialog-content">
+                    <p class="section-label">RENTLUX</p>
+                    <h2 class="rentlux-feedback-dialog-title" id="feedback-dialog-title">Дякуємо!</h2>
+                    <p class="rentlux-feedback-dialog-message">Дякуємо! Форма успішно пройшла перевірку. Це демонстрація успішного надсилання</p>
+                    <button class="rentlux-feedback-dialog-close" id="feedback-dialog-close" type="button" autofocus>Закрити</button>
+                </div>
+            </dialog>
+        </div>
+    </section>
     </main>
 
     <footer class="footer rentlux-footer" id="contacts">
@@ -520,5 +577,6 @@
 
     <script src="js/availability-data.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/validation.js" defer></script>
 </body>
 </html>
