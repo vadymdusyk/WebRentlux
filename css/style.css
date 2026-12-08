@@ -1,0 +1,1944 @@
+:root {
+    color-scheme: light;
+    --color-primary: #111315;
+    --color-accent: #c6a36b;
+    --color-accent-text: #755a32;
+    --color-dark: #252629;
+    --color-light: #f3f0ea;
+    --color-surface: #ffffff;
+    --color-text: #17191b;
+    --color-muted: #66686d;
+    --color-border: #dedbd4;
+    --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --font-heading: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    --content-width: 1200px;
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+    --shadow-card: 0 12px 32px rgb(17 19 21 / 7%);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--color-light);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+#availability-search input,
+#availability-search select,
+#booking-form input:not([type="checkbox"]),
+#booking-form select {
+    border-color: #8c8a83;
+}
+
+#booking-form input:focus,
+#booking-form select:focus,
+#booking-form button:focus,
+#close-confirmation:focus,
+#booking-page-error a:focus {
+    outline: 3px solid #755a32 !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 3px rgb(117 90 50 / 35%) !important;
+}
+
+#booking-form:focus-within input,
+#booking-form:focus-within select,
+#booking-form:focus-within button,
+#booking-confirmation:focus-within button,
+#booking-page-error:focus-within a {
+    outline: 3px solid #755a32 !important;
+    outline-offset: 3px !important;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent-text);
+    outline-offset: 3px;
+}
+
+.hero :focus-visible,
+.concierge-section :focus-visible,
+.footer :focus-visible {
+    outline-color: var(--color-accent);
+}
+
+.cta-section :focus-visible {
+    outline-color: var(--color-primary);
+}
+
+p,
+figure,
+blockquote {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+.site-container {
+    width: min(var(--content-width), calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.header {
+    position: relative;
+    z-index: 1;
+    background: var(--color-light);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.rentlux-header {
+    background: #f3f0e9;
+    border-bottom-color: rgb(16 17 18 / 10%);
+}
+
+.rentlux-header-inner {
+    min-height: 84px;
+    padding-block: 12px;
+}
+
+.rentlux-header .logo {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: #101112;
+}
+
+.rentlux-desktop-nav {
+    align-items: center;
+    gap: 4px;
+}
+
+.rentlux-nav-link {
+    min-height: 44px;
+    padding-inline: 12px;
+    color: #292b2e;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.rentlux-nav-link:not(.rentlux-nav-muted):hover {
+    background: rgb(197 165 114 / 12%);
+    color: #755a32;
+}
+
+.rentlux-nav-muted {
+    color: #66686d;
+    cursor: default;
+}
+
+.rentlux-header-cta {
+    min-height: 48px;
+    background: #c5a572;
+    border: 1px solid #c5a572;
+    color: #101112;
+    box-shadow: none;
+}
+
+.rentlux-header-cta:hover {
+    background: #101112;
+    border-color: #101112;
+    color: #f3f0e9;
+}
+
+.rentlux-menu-toggle {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #101112;
+}
+
+.rentlux-menu-toggle:hover {
+    background: rgb(197 165 114 / 16%);
+    border-color: rgb(197 165 114 / 48%);
+}
+
+.rentlux-mobile-menu[open] .rentlux-menu-toggle {
+    background: #101112;
+    color: #f3f0e9;
+}
+
+.rentlux-mobile-panel {
+    width: min(280px, calc(100vw - 28px));
+    min-width: 224px;
+    max-width: calc(100vw - 28px);
+    border-color: rgb(16 17 18 / 14%);
+    background: #f3f0e9;
+    box-shadow: 0 16px 40px rgb(16 17 18 / 14%);
+}
+
+.rentlux-header a:focus-visible,
+.rentlux-header summary:focus-visible {
+    outline: 3px solid #755a32;
+    outline-offset: 3px;
+}
+
+.rentlux-mobile-link {
+    min-height: 44px;
+    color: #292b2e;
+}
+
+.rentlux-mobile-link:not(.rentlux-nav-muted):hover {
+    background: rgb(197 165 114 / 16%);
+    color: #755a32;
+}
+
+.rentlux-mobile-cta {
+    background: #c5a572;
+    border: 1px solid #c5a572;
+    color: #101112;
+}
+
+.rentlux-mobile-cta:hover {
+    background: #101112;
+    border-color: #101112;
+    color: #f3f0e9;
+}
+
+.header-content {
+    display: flex;
+    min-height: 84px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.logo {
+    flex: 0 0 auto;
+    color: var(--color-primary);
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+}
+
+.navigation,
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navigation {
+    font-size: 14px;
+}
+
+.navigation a,
+.navigation span,
+.footer-column a {
+    transition: color 160ms ease;
+}
+
+.navigation a:hover {
+    color: var(--color-accent-text);
+}
+
+.footer-column a:hover {
+    color: var(--color-accent);
+}
+
+.navigation span,
+.language {
+    color: var(--color-muted);
+}
+
+.header-right {
+    gap: 16px;
+    font-size: 13px;
+}
+
+.header-phone {
+    white-space: nowrap;
+}
+
+.header-button,
+.button-primary,
+.button-secondary,
+.search-button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.header-button,
+.button-primary {
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.header-button:hover,
+.button-primary:hover {
+    background: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.hero {
+    padding-block: clamp(72px, 9vw, 120px);
+    background:
+        radial-gradient(ellipse 52% 76% at 78% 42%, rgb(39 111 111 / 26%), transparent 74%),
+        radial-gradient(ellipse 44% 80% at 12% 18%, rgb(197 165 114 / 9%), transparent 72%),
+        #101112;
+    color: #ffffff;
+}
+
+.rentlux-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(72px, 8vw, 112px);
+    background:
+        radial-gradient(ellipse 44% 70% at 82% 46%, rgb(197 165 114 / 12%), transparent 68%),
+        radial-gradient(ellipse 48% 86% at 12% 16%, rgb(197 165 114 / 7%), transparent 70%),
+        linear-gradient(135deg, #101112 0%, #17191b 58%, #101112 100%);
+}
+
+.rentlux-hero::after {
+    position: absolute;
+    right: -12%;
+    bottom: -38%;
+    z-index: -1;
+    width: 62%;
+    height: 92%;
+    border: 1px solid rgb(197 165 114 / 10%);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.rentlux-hero-content {
+    gap: clamp(36px, 5vw, 72px);
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(32px, 6vw, 80px);
+}
+
+.hero-text {
+    flex: 0 1 48%;
+    max-width: 560px;
+}
+
+.hero-label,
+.section-label,
+.vehicle-category {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero-label {
+    margin-bottom: 18px;
+    color: #c5a572;
+}
+
+.hero-title {
+    max-width: none;
+    color: #ffffff;
+    font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(44px, 4.6vw, 64px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+}
+
+.hero-description {
+    max-width: 480px;
+    margin-top: 24px;
+    color: rgb(243 240 233 / 78%);
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.hero-buttons .button-primary,
+.hero-buttons .button-secondary {
+    min-height: 48px;
+    border-radius: 10px;
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.hero .button-primary {
+    background: #c5a572;
+    border-color: #c5a572;
+    color: #101112;
+}
+
+.hero .button-primary:hover {
+    border-color: #d5b98a;
+    background: #d5b98a;
+    color: #101112;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgb(197 165 114 / 18%);
+}
+
+.hero .button-secondary {
+    border-color: rgb(255 255 255 / 32%);
+    background: transparent;
+    color: #ffffff;
+}
+
+.hero .button-secondary:hover {
+    border-color: #c5a572;
+    background: rgb(197 165 114 / 12%);
+    color: #f3f0e9;
+    transform: translateY(-2px);
+}
+
+.hero-buttons a:focus-visible {
+    outline: 3px solid #c5a572;
+    outline-offset: 4px;
+}
+
+.button-secondary {
+    border-color: var(--color-border);
+    background: transparent;
+    color: var(--color-primary);
+}
+
+.button-secondary:hover {
+    border-color: var(--color-primary);
+    background: var(--color-surface);
+}
+
+.hero-image,
+.image-placeholder {
+    min-height: 360px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+}
+
+.hero-image {
+    flex: 1 1 52%;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1.8;
+}
+
+.hero .image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background-color: transparent;
+    background-image:
+        linear-gradient(135deg, rgb(16 17 18 / 10%), rgb(16 17 18 / 20%)),
+        url("../assets/images/hero.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover, contain;
+    font-size: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.image-placeholder {
+    display: grid;
+    min-height: 420px;
+    place-items: center;
+    background: linear-gradient(135deg, var(--color-dark), var(--color-primary));
+    color: rgb(255 255 255 / 55%);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+}
+
+.search-section {
+    position: relative;
+    z-index: 1;
+    margin-top: -32px;
+}
+
+.rentlux-search {
+    margin-top: -28px;
+}
+
+.rentlux-search-container {
+    position: relative;
+}
+
+.search-box {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.rentlux-search-box {
+    grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) minmax(180px, 1fr) 190px;
+    gap: 10px;
+    min-height: 96px;
+    padding: 14px;
+    border: 1px solid rgb(16 17 18 / 10%);
+    border-radius: 16px;
+    background: #f3f0e9;
+    box-shadow: 0 18px 44px rgb(16 17 18 / 10%);
+}
+
+.search-item {
+    min-height: 56px;
+    padding: 5px 16px;
+    border-right: 1px solid var(--color-border);
+}
+
+.rentlux-search-item {
+    min-height: 68px;
+    padding: 8px 10px;
+    border-right: 1px solid rgb(16 17 18 / 8%);
+}
+
+.search-label {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.rentlux-search-item .search-label {
+    color: #66686d;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+}
+
+.rentlux-search-control {
+    min-height: 44px;
+    border: 1px solid #8c8a83;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #101112;
+    font-size: 14px;
+    transition:
+        border-color 180ms ease,
+        background-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.rentlux-search-control:hover {
+    border-color: #c5a572;
+    background: #fff;
+}
+
+.rentlux-search-control:focus-visible {
+    border-color: #c5a572;
+    outline: 3px solid rgb(197 165 114 / 35%);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 1px #c5a572;
+}
+
+.search-value {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.search-button {
+    background: var(--color-accent);
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.rentlux-search-button {
+    min-height: 48px;
+    border: 1px solid #c5a572;
+    border-radius: 10px;
+    background: #c5a572;
+    color: #101112;
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.search-button:hover {
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.rentlux-search-button:hover {
+    border-color: #101112;
+    background: #101112;
+    color: #f3f0e9;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgb(16 17 18 / 14%);
+}
+
+.rentlux-search-button:focus-visible {
+    outline: 3px solid #755a32;
+    outline-offset: 3px;
+}
+
+.benefits-section,
+.vehicles-section,
+.process-section,
+.testimonials-section {
+    padding-block: clamp(72px, 9vw, 112px);
+}
+
+.benefits-section,
+.process-section {
+    background: var(--color-surface);
+}
+
+.section-label {
+    margin-bottom: 12px;
+}
+
+.section-title {
+    margin-bottom: 36px;
+    font-size: clamp(30px, 4vw, 48px);
+    letter-spacing: -0.04em;
+}
+
+.benefits-grid,
+.vehicles-grid,
+.process-grid,
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.benefit-card,
+.vehicle-card,
+.process-card,
+.testimonial-card {
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.benefit-card,
+.process-card {
+    padding: 28px;
+}
+
+.benefit-number,
+.process-number {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: var(--color-accent-text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.benefit-title,
+.process-title,
+.vehicle-name {
+    font-size: 20px;
+    letter-spacing: -0.025em;
+}
+
+.benefit-description,
+.process-description,
+.vehicle-details {
+    margin-top: 12px;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.rentlux-benefits {
+    background: #f3f0e9;
+}
+
+.rentlux-benefits .section-label,
+.rentlux-process .section-label {
+    color: #755a32;
+}
+
+.rentlux-benefits .section-title,
+.rentlux-process .section-title {
+    font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+}
+
+.rentlux-benefits .benefits-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid rgb(16 17 18 / 14%);
+    border-bottom: 1px solid rgb(16 17 18 / 14%);
+}
+
+.rentlux-benefits .benefit-card {
+    min-height: 210px;
+    padding: 30px 28px;
+    border: 0;
+    border-right: 1px solid rgb(16 17 18 / 10%);
+    border-radius: 0;
+    background: transparent;
+    transition:
+        background-color 180ms ease,
+        transform 180ms ease;
+}
+
+.rentlux-benefits .benefit-card:last-child {
+    border-right: 0;
+}
+
+.rentlux-benefits .benefit-card:hover {
+    background: rgb(197 165 114 / 8%);
+    transform: translateY(-3px);
+}
+
+.rentlux-benefits .benefit-number,
+.rentlux-process .process-number {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    border: 1px solid rgb(197 165 114 / 55%);
+    border-radius: 50%;
+    color: #755a32;
+    background: rgb(197 165 114 / 8%);
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.rentlux-benefits .benefit-title,
+.rentlux-process .process-title {
+    font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    color: #101112;
+    font-size: 18px;
+    line-height: 1.25;
+}
+
+.rentlux-benefits .benefit-description,
+.rentlux-process .process-description {
+    color: #66686d;
+    line-height: 1.65;
+}
+
+.rentlux-process {
+    background: #292b2e;
+}
+
+.rentlux-process .section-label,
+.rentlux-process .section-title {
+    color: #f3f0e9;
+}
+
+.rentlux-process .process-grid {
+    position: relative;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.rentlux-process .process-grid::before {
+    position: absolute;
+    top: 22px;
+    right: 12.5%;
+    left: 12.5%;
+    height: 1px;
+    background: rgb(197 165 114 / 38%);
+    content: "";
+}
+
+.rentlux-process .process-card {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    min-height: 210px;
+    padding: 0 16px 24px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: center;
+    transition: transform 180ms ease;
+}
+
+.rentlux-process .process-card:hover {
+    transform: translateY(-4px);
+}
+
+.rentlux-process .process-number {
+    margin: 0 auto 24px;
+    color: #101112;
+    background: #c5a572;
+    border-color: #c5a572;
+}
+
+.rentlux-process .process-title {
+    color: #f3f0e9;
+}
+
+.rentlux-process .process-description {
+    max-width: 220px;
+    margin: 12px auto 0;
+    color: rgb(243 240 233 / 68%);
+}
+
+.rentlux-process-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.rentlux-process-button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border: 1px solid #c5a572;
+    border-radius: 10px;
+    background: #c5a572;
+    color: #101112;
+    font-size: 14px;
+    font-weight: 700;
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.rentlux-process-button:hover {
+    border-color: #f3f0e9;
+    background: #f3f0e9;
+    color: #101112;
+    transform: translateY(-2px);
+}
+
+.rentlux-process-button:focus-visible,
+.rentlux-benefits .benefit-card:focus-within {
+    outline: 3px solid #c5a572;
+    outline-offset: 3px;
+}
+
+.section-top {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.section-top .section-title {
+    margin-bottom: 36px;
+}
+
+.text-link {
+    margin-bottom: 40px;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 160ms ease;
+}
+
+.text-link:hover {
+    color: var(--color-accent-text);
+}
+
+.vehicle-icon-library {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.vehicle-card {
+    overflow: hidden;
+}
+
+#availability-results[hidden],
+#availability-results [data-availability-id][hidden],
+#booking-content[hidden],
+#booking-page-error[hidden] {
+    display: none !important;
+}
+
+dialog::backdrop {
+    background: rgb(17 19 21 / 68%);
+}
+
+.vehicle-image {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--color-light);
+}
+
+.vehicle-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vehicle-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    padding: 5px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-primary);
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1;
+}
+
+.vehicle-info {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+}
+
+.vehicle-category {
+    margin-bottom: 8px;
+    font-size: 10px;
+}
+
+.vehicle-name {
+    font-size: 18px;
+    line-height: 1.25;
+}
+
+.vehicle-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 0;
+    padding: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    list-style: none;
+}
+
+.vehicle-features li {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.vehicle-features svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+}
+
+.vehicle-price {
+    margin-top: 14px;
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.vehicle-price span {
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.vehicle-arrow {
+    color: var(--color-accent-text);
+    font-size: 24px;
+}
+
+.vehicle-details-toggle {
+    margin-top: 14px;
+}
+
+.vehicle-details-toggle summary {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: var(--color-surface);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    list-style: none;
+}
+
+.vehicle-details-toggle summary::-webkit-details-marker {
+    display: none;
+}
+
+.vehicle-details-toggle summary:hover {
+    background: var(--color-dark);
+}
+
+.vehicle-details-toggle[open] .vehicle-arrow {
+    transform: rotate(90deg);
+}
+
+.vehicle-details-toggle .vehicle-arrow {
+    font-size: 19px;
+    transition: transform 160ms ease;
+}
+
+.vehicle-detail-content {
+    padding: 14px 2px 2px;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.vehicle-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0 0;
+}
+
+.vehicle-specs div {
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border);
+}
+
+.vehicle-specs dt {
+    font-size: 11px;
+}
+
+.vehicle-specs dd {
+    margin: 2px 0 0;
+    color: var(--color-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.concierge-section {
+    padding-block: clamp(64px, 8vw, 96px);
+    background: var(--color-dark);
+    color: var(--color-surface);
+}
+
+.concierge-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(36px, 7vw, 88px);
+}
+
+.concierge-image {
+    min-height: 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #34363a, var(--color-primary));
+}
+
+.concierge-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.concierge-text .section-label {
+    color: var(--color-accent);
+}
+
+.concierge-text .section-title {
+    margin-bottom: 20px;
+}
+
+.concierge-description {
+    max-width: 520px;
+    margin-bottom: 28px;
+    color: rgb(255 255 255 / 70%);
+}
+
+.testimonials-section {
+    background: var(--color-light);
+}
+
+.testimonial-card {
+    padding: 28px;
+}
+
+.stars {
+    margin-bottom: 16px;
+    color: var(--color-accent-text);
+    letter-spacing: 0.14em;
+}
+
+.testimonial-text {
+    color: var(--color-dark);
+    font-size: 15px;
+}
+
+.testimonial-author {
+    margin-top: 24px;
+    font-weight: 650;
+}
+
+.testimonial-type {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.rentlux-vehicles {
+    background: #f3f0e9;
+}
+
+.rentlux-vehicles .section-label {
+    color: #755a32;
+}
+
+.rentlux-vehicles .section-title,
+.rentlux-concierge .section-title,
+.rentlux-testimonials .section-title {
+    font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+}
+
+.rentlux-vehicles > .site-container > .grid {
+    align-items: stretch;
+}
+
+.rentlux-vehicles article.group {
+    border-color: rgb(16 17 18 / 12%);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 28px rgb(16 17 18 / 5%);
+}
+
+.rentlux-vehicles article.group:hover {
+    border-color: rgb(197 165 114 / 80%);
+    box-shadow: 0 16px 34px rgb(16 17 18 / 10%);
+}
+
+.rentlux-vehicles article.group > figure {
+    aspect-ratio: 16 / 10;
+}
+
+.rentlux-vehicles article.group > figure img {
+    object-position: center;
+}
+
+.rentlux-vehicles article.group > div {
+    padding: 20px;
+}
+
+.rentlux-vehicles article.group > div > p:nth-of-type(2) {
+    min-height: 84px;
+}
+
+.rentlux-vehicles article.group details summary {
+    border-radius: 8px;
+}
+
+.rentlux-vehicles article.group > div > a[data-book-car] {
+    min-height: 48px;
+    border: 1px solid #101112;
+    border-radius: 10px;
+    background: #101112;
+    color: #f3f0e9;
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.rentlux-vehicles article.group > div > a[data-book-car]:hover {
+    border-color: #c5a572;
+    background: #c5a572;
+    color: #101112;
+    transform: translateY(-2px);
+}
+
+.rentlux-vehicles article.group > div > a[data-book-car]:focus-visible {
+    outline: 3px solid #755a32;
+    outline-offset: 3px;
+}
+
+.rentlux-concierge {
+    background: #292b2e;
+}
+
+.rentlux-concierge .concierge-content {
+    gap: clamp(40px, 6vw, 72px);
+}
+
+.rentlux-concierge .concierge-image {
+    aspect-ratio: 16 / 10;
+    border: 1px solid rgb(197 165 114 / 18%);
+    border-radius: 16px;
+}
+
+.rentlux-concierge .concierge-text {
+    max-width: 520px;
+}
+
+.rentlux-concierge .section-label {
+    color: #c5a572;
+}
+
+.rentlux-concierge .section-title {
+    color: #f3f0e9;
+}
+
+.rentlux-concierge .concierge-description {
+    color: rgb(243 240 233 / 72%);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.rentlux-concierge .button-primary {
+    min-height: 48px;
+    border: 1px solid #c5a572;
+    border-radius: 10px;
+    background: #c5a572;
+    color: #101112;
+}
+
+.rentlux-concierge .button-primary:hover {
+    border-color: #f3f0e9;
+    background: #f3f0e9;
+    color: #101112;
+}
+
+.rentlux-testimonials {
+    background: #fff;
+}
+
+.rentlux-testimonials .section-label {
+    color: #755a32;
+}
+
+.rentlux-testimonials .testimonials-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.rentlux-testimonials .testimonial-card {
+    display: flex;
+    min-height: 260px;
+    flex-direction: column;
+    padding: 30px;
+    border: 1px solid rgb(16 17 18 / 10%);
+    border-radius: 16px;
+    background: #f3f0e9;
+    box-shadow: 0 10px 28px rgb(16 17 18 / 4%);
+}
+
+.rentlux-testimonials .stars {
+    color: #755a32;
+}
+
+.rentlux-testimonials .testimonial-text {
+    color: #292b2e;
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.rentlux-testimonials .testimonial-author {
+    margin-top: auto;
+    padding-top: 24px;
+    color: #101112;
+    font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+}
+
+.rentlux-vehicles article.group > div > p.mt-4.text-xl {
+    color: #101112;
+}
+
+.cta-section {
+    padding-block: clamp(64px, 8vw, 96px);
+    background: var(--color-accent);
+    color: var(--color-primary);
+    text-align: center;
+}
+
+.cta-content {
+    display: grid;
+    justify-items: center;
+}
+
+.cta-title {
+    max-width: 760px;
+    font-size: clamp(32px, 5vw, 56px);
+    letter-spacing: -0.045em;
+}
+
+.cta-description {
+    max-width: 600px;
+    margin-block: 18px 28px;
+}
+
+.cta-section .button-primary {
+    background: var(--color-primary);
+}
+
+.footer {
+    padding-block: 64px 24px;
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, 1fr);
+    gap: 40px;
+    padding-bottom: 48px;
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--color-surface);
+}
+
+.footer-description {
+    max-width: 280px;
+    color: rgb(255 255 255 / 60%);
+    font-size: 14px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    color: rgb(255 255 255 / 68%);
+    font-size: 14px;
+}
+
+.footer-heading {
+    margin-bottom: 8px;
+    color: var(--color-surface);
+    font-size: 14px;
+}
+
+.footer-column address {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-style: normal;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    border-top: 1px solid rgb(255 255 255 / 16%);
+    color: rgb(255 255 255 / 55%);
+    font-size: 12px;
+}
+
+.rentlux-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 38% 90% at 50% 100%, rgb(243 240 233 / 12%), transparent 70%),
+        #c5a572;
+    color: #101112;
+}
+
+.rentlux-cta::before {
+    position: absolute;
+    inset: 20px;
+    z-index: -1;
+    border: 1px solid rgb(16 17 18 / 12%);
+    border-radius: 16px;
+    content: "";
+    pointer-events: none;
+}
+
+.rentlux-cta .cta-content {
+    min-height: 280px;
+    align-content: center;
+}
+
+.rentlux-cta .cta-title {
+    max-width: 820px;
+    font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    color: #101112;
+}
+
+.rentlux-cta .cta-description {
+    color: rgb(16 17 18 / 78%);
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.rentlux-cta .button-primary {
+    min-height: 48px;
+    border: 1px solid #101112;
+    border-radius: 10px;
+    background: #101112;
+    color: #f3f0e9;
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.rentlux-cta .button-primary:hover {
+    border-color: #292b2e;
+    background: #292b2e;
+    color: #f3f0e9;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgb(16 17 18 / 16%);
+}
+
+.rentlux-cta .button-primary:focus-visible {
+    outline: 3px solid #f3f0e9;
+    outline-offset: 4px;
+}
+
+.rentlux-footer {
+    background: #101112;
+}
+
+.rentlux-footer .footer-content {
+    gap: clamp(28px, 4vw, 48px);
+    padding-bottom: 44px;
+}
+
+.rentlux-footer .footer-logo {
+    color: #f3f0e9;
+}
+
+.rentlux-footer .footer-description,
+.rentlux-footer .footer-column {
+    color: rgb(243 240 233 / 68%);
+}
+
+.rentlux-footer .footer-heading {
+    margin-bottom: 12px;
+    color: #f3f0e9;
+    font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+}
+
+.rentlux-footer .footer-column {
+    gap: 4px;
+}
+
+.rentlux-footer .footer-column a,
+.rentlux-footer .footer-column address a,
+.rentlux-footer .footer-column address span {
+    min-height: 44px;
+    align-items: center;
+    border-radius: 6px;
+}
+
+.rentlux-footer .footer-column a,
+.rentlux-footer .footer-column address a {
+    transition:
+        color 180ms ease,
+        background-color 180ms ease;
+}
+
+.rentlux-footer .footer-column a:hover,
+.rentlux-footer .footer-column address a:hover {
+    color: #c5a572;
+}
+
+.rentlux-footer .footer-column a:focus-visible,
+.rentlux-footer .footer-column address a:focus-visible,
+.rentlux-footer .footer-logo:focus-visible {
+    outline: 3px solid #c5a572;
+    outline-offset: 3px;
+}
+
+.rentlux-footer .footer-bottom {
+    color: rgb(243 240 233 / 58%);
+}
+
+.rentlux-footer [aria-label="Соціальні мережі"] span {
+    transition:
+        color 180ms ease,
+        border-color 180ms ease,
+        background-color 180ms ease,
+        transform 180ms ease;
+}
+
+.rentlux-footer [aria-label="Соціальні мережі"] span:hover {
+    border-color: #c5a572;
+    background: rgb(197 165 114 / 10%);
+    color: #c5a572;
+    transform: translateY(-2px);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+    .header-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-block: 18px;
+    }
+
+    .rentlux-benefits .benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rentlux-benefits .benefit-card:nth-child(2) {
+        border-right: 0;
+    }
+
+    .rentlux-benefits .benefit-card:nth-child(-n + 2) {
+        border-bottom: 1px solid rgb(16 17 18 / 10%);
+    }
+
+    .rentlux-process .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 36px;
+    }
+
+    .rentlux-process .process-grid::before {
+        display: none;
+    }
+
+    .rentlux-search-box {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rentlux-search-item {
+        border-right: 0;
+    }
+
+    .rentlux-search-button {
+        width: 100%;
+    }
+
+    .rentlux-footer .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rentlux-testimonials .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rentlux-testimonials .testimonial-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .navigation {
+        order: 1;
+        justify-content: center;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .site-container {
+        width: calc(100% - 36px);
+    }
+
+    .rentlux-cta::before {
+        inset: 12px;
+        border-radius: 12px;
+    }
+
+    .rentlux-cta .cta-content {
+        min-height: 260px;
+    }
+
+    .rentlux-cta .cta-title {
+        font-size: clamp(30px, 9vw, 40px);
+    }
+
+    .rentlux-cta .cta-description {
+        max-width: 520px;
+        margin-block: 16px 24px;
+        font-size: 15px;
+    }
+
+    .rentlux-cta .button-primary {
+        width: 100%;
+    }
+
+    .rentlux-footer .footer-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding-bottom: 36px;
+    }
+
+    .rentlux-footer .footer-brand,
+    .rentlux-footer .footer-column {
+        min-width: 0;
+    }
+
+    .rentlux-footer .footer-description {
+        max-width: 360px;
+    }
+
+    .rentlux-concierge .concierge-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .rentlux-testimonials .testimonials-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rentlux-testimonials .testimonial-card,
+    .rentlux-testimonials .testimonial-card:last-child {
+        grid-column: auto;
+        min-height: 220px;
+    }
+
+    .rentlux-benefits .benefits-grid,
+    .rentlux-process .process-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rentlux-benefits .benefit-card {
+        min-height: 0;
+        border-right: 0;
+        border-bottom: 1px solid rgb(16 17 18 / 10%);
+    }
+
+    .rentlux-benefits .benefit-card:last-child {
+        border-bottom: 0;
+    }
+
+    .rentlux-process .process-card {
+        min-height: 0;
+        padding-bottom: 12px;
+    }
+
+    .rentlux-process-cta {
+        margin-top: 28px;
+    }
+
+    .rentlux-process-button {
+        width: 100%;
+    }
+
+    .rentlux-search {
+        margin-top: -12px;
+    }
+
+    .rentlux-search-box {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        min-height: 0;
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .rentlux-search-item {
+        min-height: 72px;
+        padding: 6px 4px 8px;
+        border-right: 0;
+        border-bottom: 1px solid rgb(16 17 18 / 8%);
+    }
+
+    .rentlux-search-item:last-of-type {
+        border-bottom: 0;
+    }
+
+    .rentlux-search-control {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .rentlux-search-button {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    #availability-demo-note {
+        padding-inline: 4px;
+        line-height: 1.5;
+    }
+
+    .rentlux-hero {
+        padding-block: 64px 56px;
+    }
+
+    .rentlux-hero-content {
+        gap: 36px;
+    }
+
+    .rentlux-hero .hero-title {
+        max-width: 540px;
+        font-size: clamp(36px, 10vw, 44px);
+        line-height: 1.07;
+    }
+
+    .rentlux-hero .hero-description {
+        max-width: 520px;
+        margin-top: 20px;
+    }
+
+    .rentlux-hero .hero-buttons {
+        width: 100%;
+        margin-top: 28px;
+    }
+
+    .rentlux-hero .hero-buttons a {
+        width: 100%;
+    }
+
+    .rentlux-hero .hero-image {
+        aspect-ratio: 16 / 10;
+    }
+
+    .header-content {
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .navigation {
+        gap: 12px 18px;
+        font-size: 13px;
+    }
+
+    .header-right {
+        gap: 12px;
+    }
+
+    .header-phone {
+        display: none;
+    }
+
+    .header-button {
+        min-height: 40px;
+        padding: 9px 14px;
+    }
+
+    .hero-content,
+    .concierge-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-text,
+    .hero-image {
+        flex-basis: auto;
+        width: 100%;
+        max-width: none;
+    }
+
+    .hero-image,
+    .image-placeholder,
+    .concierge-image {
+        min-height: 280px;
+    }
+
+    .hero-image,
+    .hero .image-placeholder {
+        min-height: 0;
+    }
+
+    .concierge-image {
+        min-height: 0;
+    }
+
+    .search-section {
+        margin-top: -20px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr;
+    }
+
+    .search-item {
+        min-height: 0;
+        padding: 10px 8px;
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .search-button {
+        width: 100%;
+    }
+
+    .section-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .section-top .section-title {
+        margin-bottom: 12px;
+    }
+
+    .text-link {
+        margin-bottom: 28px;
+    }
+
+    .footer-content {
+        gap: 32px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-buttons .button-primary,
+    .hero-buttons .button-secondary {
+        transition: none;
+    }
+
+    .hero-buttons .button-primary:hover,
+    .hero-buttons .button-secondary:hover {
+        transform: none;
+    }
+
+    .rentlux-search-control,
+    .rentlux-search-button {
+        transition: none;
+    }
+
+    .rentlux-search-button:hover {
+        transform: none;
+    }
+
+    .rentlux-benefits .benefit-card,
+    .rentlux-process .process-card,
+    .rentlux-process-button {
+        transition: none;
+    }
+
+    .rentlux-benefits .benefit-card:hover,
+    .rentlux-process .process-card:hover,
+    .rentlux-process-button:hover {
+        transform: none;
+    }
+
+    .rentlux-vehicles article.group,
+    .rentlux-vehicles article.group > div > a[data-book-car],
+    .rentlux-concierge .button-primary {
+        transition: none;
+    }
+
+    .rentlux-vehicles article.group:hover,
+    .rentlux-vehicles article.group > div > a[data-book-car]:hover,
+    .rentlux-concierge .button-primary:hover {
+        transform: none;
+    }
+
+    .rentlux-cta .button-primary,
+    .rentlux-footer [aria-label="Соціальні мережі"] span {
+        transition: none;
+    }
+
+    .rentlux-cta .button-primary:hover,
+    .rentlux-footer [aria-label="Соціальні мережі"] span:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .site-container {
+        width: calc(100% - 28px);
+    }
+
+    .header-content {
+        gap: 14px 8px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .navigation {
+        gap: 10px 14px;
+        font-size: 12px;
+    }
+
+    .language {
+        font-size: 12px;
+    }
+
+    .header-button {
+        font-size: 12px;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .benefits-grid,
+    .vehicles-grid,
+    .process-grid,
+    .testimonials-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}

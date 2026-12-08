@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RENTLUX — Преміальна оренда автомобілів</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+    <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:text-[#111315] focus:shadow-lg" href="#main-content">Перейти до основного вмісту</a>
+
+    <header class="header rentlux-header">
+        <div class="site-container rentlux-header-inner flex min-h-[72px] items-center justify-between gap-6 py-3 md:min-h-[84px]">
+            <a class="logo min-h-11 shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f0ea]" href="#top" aria-label="RENTLUX — на головну">RENTLUX</a>
+
+            <nav class="rentlux-desktop-nav hidden items-center md:flex" aria-label="Головна навігація">
+                <a class="rentlux-nav-link inline-flex min-h-11 items-center transition-colors focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f0e9]" href="#vehicles">Автомобілі</a>
+                <a class="rentlux-nav-link inline-flex min-h-11 items-center transition-colors focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f0e9]" href="#process">Послуги</a>
+                <a class="rentlux-nav-link inline-flex min-h-11 items-center transition-colors focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f0e9]" href="#concierge">Консьєрж</a>
+                <span class="rentlux-nav-link rentlux-nav-muted inline-flex min-h-11 items-center">FAQ</span>
+                <a class="rentlux-nav-link inline-flex min-h-11 items-center transition-colors focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f0e9]" href="#contacts">Контакти</a>
+            </nav>
+
+            <div class="flex shrink-0 items-center gap-3 lg:gap-4">
+                <div class="hidden items-center gap-4 lg:flex">
+                    <span class="text-sm text-[#66686d]" lang="uk">UA</span>
+                    <a class="inline-flex min-h-11 items-center whitespace-nowrap text-sm transition-colors hover:text-[#755a32] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32]" href="tel:+380989233387">+38 (098) 92 333 87</a>
+                </div>
+
+                <a class="rentlux-header-cta hidden min-h-12 items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f0e9] md:inline-flex" href="#vehicles">Обрати авто</a>
+
+                <details class="rentlux-mobile-menu group relative md:hidden">
+                    <summary class="rentlux-menu-toggle flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-lg p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f0e9] md:hidden" aria-label="Відкрити або закрити меню">
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+                            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </summary>
+                    <nav class="rentlux-mobile-panel absolute right-0 top-full z-20 mt-2 hidden min-w-56 flex-col gap-1 rounded-xl border border-[#dedbd4] bg-[#f3f0e9] p-3 shadow-lg group-open:flex" aria-label="Мобільна навігація">
+                        <a class="rentlux-mobile-link flex min-h-11 items-center rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32]" href="#vehicles">Автомобілі</a>
+                        <a class="rentlux-mobile-link flex min-h-11 items-center rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32]" href="#process">Послуги</a>
+                        <a class="rentlux-mobile-link flex min-h-11 items-center rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32]" href="#concierge">Консьєрж</a>
+                        <span class="rentlux-mobile-link rentlux-nav-muted px-3 py-2 text-sm">FAQ</span>
+                        <a class="rentlux-mobile-link flex min-h-11 items-center rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32]" href="#contacts">Контакти</a>
+                        <a class="rentlux-mobile-cta mt-2 inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f3f0e9]" href="#vehicles">Обрати авто</a>
+                        <a class="rentlux-mobile-link flex min-h-11 items-center rounded-md px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32]" href="tel:+380989233387">+38 (098) 92 333 87</a>
+                    </nav>
+                </details>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+    <section class="hero rentlux-hero" aria-labelledby="hero-title">
+        <div class="site-container hero-content rentlux-hero-content">
+            <div class="hero-text">
+                <p class="hero-label">ПРЕМІАЛЬНА ОРЕНДА АВТОМОБІЛІВ</p>
+                <h1 class="hero-title" id="hero-title">
+                    Ваш стиль.<br>
+                    Ваш автомобіль.<br>
+                    Ваші правила.
+                </h1>
+                <p class="hero-description">
+                    Обирайте автомобілі преміального класу
+                    для подорожей, бізнесу та особливих подій.
+                </p>
+                <div class="hero-buttons">
+                    <a class="button-primary" href="#vehicles">Переглянути автомобілі</a>
+                    <a class="button-secondary" href="#process">Наші послуги</a>
+                </div>
+            </div>
+
+            <figure class="hero-image">
+                <div class="image-placeholder" role="img" aria-label="Зображення преміального автомобіля">
+                    PREMIUM CAR IMAGE
+                </div>
+            </figure>
+        </div>
+    </section>
+
+    <section class="search-section rentlux-search" aria-label="Пошук автомобіля">
+        <div class="site-container rentlux-search-container">
+            <form class="search-box rentlux-search-box" id="availability-search" aria-label="Фільтр доступності автомобілів" aria-controls="availability-results">
+                <label class="search-item rentlux-search-item flex flex-col justify-center" for="pickup-city">
+                    <span class="search-label">Місто отримання</span>
+                    <select class="rentlux-search-control mt-1 min-h-11 w-full rounded-md border px-3 text-sm font-semibold focus-visible:outline-none" id="pickup-city" name="city" required>
+                        <option value="Львів">Львів</option>
+                        <option value="Київ">Київ</option>
+                        <option value="Харків">Харків</option>
+                        <option value="Житомир">Житомир</option>
+                        <option value="Одеса">Одеса</option>
+                        <option value="Тернопіль">Тернопіль</option>
+                        <option value="Чернівці">Чернівці</option>
+                    </select>
+                </label>
+
+                <label class="search-item rentlux-search-item flex flex-col justify-center" for="pickup-date">
+                    <span class="search-label">Дата отримання</span>
+                    <input class="rentlux-search-control mt-1 min-h-11 w-full rounded-md border px-3 text-sm font-semibold focus-visible:outline-none" id="pickup-date" name="pickup-date" type="date" required>
+                </label>
+
+                <label class="search-item rentlux-search-item flex flex-col justify-center" for="return-date">
+                    <span class="search-label">Дата повернення</span>
+                    <input class="rentlux-search-control mt-1 min-h-11 w-full rounded-md border px-3 text-sm font-semibold focus-visible:outline-none" id="return-date" name="return-date" type="date" required>
+                </label>
+
+                <button class="search-button rentlux-search-button" type="submit">Знайти автомобіль</button>
+            </form>
+            <p class="mt-2 text-xs text-[#66686d]" id="availability-demo-note">Демо-наявність для перевірки фільтра — це тестові, не актуальні дані автопарку.</p>
+        </div>
+    </section>
+
+    <section class="vehicles-section scroll-mt-6" id="availability-results" aria-labelledby="availability-results-title" hidden>
+        <div class="site-container">
+            <div class="section-top">
+                <div>
+                    <p class="section-label">РЕЗУЛЬТАТИ ПОШУКУ</p>
+                    <h2 class="section-title" id="availability-results-title">Доступні автомобілі</h2>
+                </div>
+            </div>
+            <p class="mb-6 text-sm text-[#66686d]" id="availability-status" role="status" aria-live="polite"></p>
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="availability-results-grid">
+                <p class="col-span-full rounded-2xl border border-[#dedbd4] bg-white p-6 text-center text-sm text-[#66686d]" id="availability-empty" hidden>На вибрані місто й дати вільних автомобілів немає. Спробуйте змінити параметри пошуку.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section rentlux-benefits" id="benefits" aria-labelledby="benefits-title">
+        <div class="site-container pl-4">
+            <p class="section-label">ЧОМУ RENTLUX</p>
+            <h2 class="section-title !mb-4" id="benefits-title">Комфорт у кожній деталі</h2>
+            <p class="mb-8 max-w-3xl text-base leading-7 text-[#66686d] md:mb-10 md:text-lg">
+                RENTLUX поєднує преміальні автомобілі та персональний сервіс. Допомагаємо підібрати авто для подорожей, бізнесу й особливих подій, узгодити доставку та супроводжуємо протягом оренди.
+            </p>
+
+            <div class="benefits-grid">
+                <article class="benefit-card">
+                    <span class="benefit-number">01</span>
+                    <h3 class="benefit-title">Преміальний автопарк</h3>
+                    <p class="benefit-description">
+                        Ретельно підібрані автомобілі для будь-яких потреб.
+                    </p>
+                </article>
+
+                <article class="benefit-card">
+                    <span class="benefit-number">02</span>
+                    <h3 class="benefit-title">Прозорі умови</h3>
+                    <p class="benefit-description">
+                        Зрозуміла вартість оренди без прихованих платежів.
+                    </p>
+                </article>
+
+                <article class="benefit-card">
+                    <span class="benefit-number">03</span>
+                    <h3 class="benefit-title">Персональний сервіс</h3>
+                    <p class="benefit-description">
+                        Індивідуальний супровід на кожному етапі оренди.
+                    </p>
+                </article>
+
+                <article class="benefit-card">
+                    <span class="benefit-number">04</span>
+                    <h3 class="benefit-title">Зручна доставка</h3>
+                    <p class="benefit-description">
+                        Доставимо автомобіль у зручне для вас місце.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="vehicles-section rentlux-vehicles" id="vehicles" aria-labelledby="vehicles-title">
+        <div class="site-container">
+            <svg class="absolute h-0 w-0 overflow-hidden" aria-hidden="true" focusable="false">
+                <symbol id="icon-transmission" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M8 7v4h8V7M8 11v6m4-6v6m4-6v6"></path>
+                </symbol>
+                <symbol id="icon-seats" viewBox="0 0 24 24">
+                    <circle cx="12" cy="7" r="3"></circle>
+                    <path d="M5 20v-1a7 7 0 0 1 14 0v1M5 17h14"></path>
+                </symbol>
+            </svg>
+            <div class="section-top">
+                <div>
+                    <p class="section-label">НАШ АВТОПАРК</p>
+                    <h2 class="section-title" id="vehicles-title">Популярні автомобілі</h2>
+                </div>
+                <a class="text-link inline-flex min-h-11 items-center py-2" href="#vehicles">Усі автомобілі →</a>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#dedbd4] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#c6a36b] hover:shadow-lg" data-availability-id="s-class">
+                    <figure class="relative aspect-[16/9] overflow-hidden bg-[#f3f0ea]">
+                        <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-1.png" alt="Mercedes-Benz S-Class" loading="lazy" decoding="async">
+                        <span class="absolute right-3 top-3 rounded-full bg-[#c6a36b] px-3 py-1 text-[10px] font-semibold text-[#111315]">Флагман</span>
+                    </figure>
+                    <div class="flex flex-1 flex-col p-5">
+                        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#66686d]">LUXURY SEDAN</p>
+                        <h3 class="mt-2 text-lg font-semibold leading-tight tracking-tight text-[#17191b]">Mercedes-Benz S-Class</h3>
+                        <p class="mt-3 text-sm leading-6 text-[#66686d]">Флагманський седан для ділових поїздок і комфортних подорожей.</p>
+                        <ul class="mt-4 flex flex-wrap gap-3 text-xs text-[#66686d]">
+                            <li class="inline-flex items-center gap-1.5">
+                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-transmission"></use></svg>
+                                Автомат
+                            </li>
+                            <li class="inline-flex items-center gap-1.5">
+                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-seats"></use></svg>
+                                4 місця
+                            </li>
+                        </ul>
+                        <p class="mt-4 text-xl font-semibold text-[#111315]">350 $ <span class="text-xs font-normal text-[#66686d]">/ день</span></p>
+                        <details class="group mt-4 border-t border-[#dedbd4] pt-3">
+                            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-md py-2 text-sm font-medium text-[#111315] transition-colors hover:text-[#755a32] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32]">
+                                Характеристики
+                                <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"></path></svg>
+                            </summary>
+                            <dl class="grid grid-cols-2 gap-x-3 gap-y-2 pt-2 text-xs">
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Клас</dt><dd class="mt-1 font-medium text-[#17191b]">Преміум-седан</dd></div>
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Коробка</dt><dd class="mt-1 font-medium text-[#17191b]">Автоматична</dd></div>
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Пасажирів</dt><dd class="mt-1 font-medium text-[#17191b]">4</dd></div>
+                            </dl>
+                        </details>
+                        <a class="mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#111315] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#c6a36b] hover:text-[#111315] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="booking.html" data-book-car>Забронювати</a>
+                    </div>
+                </article>
+
+                <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#dedbd4] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#c6a36b] hover:shadow-lg" data-availability-id="x5">
+                    <figure class="relative aspect-[16/9] overflow-hidden bg-[#f3f0ea]">
+                        <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-2.png" alt="BMW X5" loading="lazy" decoding="async">
+                        <span class="absolute right-3 top-3 rounded-full bg-[#c6a36b] px-3 py-1 text-[10px] font-semibold text-[#111315]">SUV</span>
+                    </figure>
+                    <div class="flex flex-1 flex-col p-5">
+                        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#66686d]">PREMIUM SUV</p>
+                        <h3 class="mt-2 text-lg font-semibold leading-tight tracking-tight text-[#17191b]">BMW X5</h3>
+                        <p class="mt-3 text-sm leading-6 text-[#66686d]">Просторий преміальний SUV для комфортних поїздок містом і за його межами.</p>
+                        <ul class="mt-4 flex flex-wrap gap-3 text-xs text-[#66686d]">
+                            <li class="inline-flex items-center gap-1.5">
+                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-transmission"></use></svg>
+                                Автомат
+                            </li>
+                            <li class="inline-flex items-center gap-1.5">
+                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-seats"></use></svg>
+                                5 місць
+                            </li>
+                        </ul>
+                        <p class="mt-4 text-xl font-semibold text-[#111315]">220 $ <span class="text-xs font-normal text-[#66686d]">/ день</span></p>
+                        <details class="group mt-4 border-t border-[#dedbd4] pt-3">
+                            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-md py-2 text-sm font-medium text-[#111315] transition-colors hover:text-[#755a32] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32]">
+                                Характеристики
+                                <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"></path></svg>
+                            </summary>
+                            <dl class="grid grid-cols-2 gap-x-3 gap-y-2 pt-2 text-xs">
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Клас</dt><dd class="mt-1 font-medium text-[#17191b]">Преміальний SUV</dd></div>
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Коробка</dt><dd class="mt-1 font-medium text-[#17191b]">Автоматична</dd></div>
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Пасажирів</dt><dd class="mt-1 font-medium text-[#17191b]">5</dd></div>
+                            </dl>
+                        </details>
+                        <a class="mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#111315] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#c6a36b] hover:text-[#111315] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="booking.html" data-book-car>Забронювати</a>
+                    </div>
+                </article>
+
+                <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#dedbd4] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#c6a36b] hover:shadow-lg" data-availability-id="range-rover">
+                    <figure class="relative aspect-[16/9] overflow-hidden bg-[#f3f0ea]">
+                        <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-3.png" alt="Range Rover Sport" loading="lazy" decoding="async">
+                        <span class="absolute right-3 top-3 rounded-full bg-[#c6a36b] px-3 py-1 text-[10px] font-semibold text-[#111315]">Преміум</span>
+                    </figure>
+                    <div class="flex flex-1 flex-col p-5">
+                        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#66686d]">PREMIUM SUV</p>
+                        <h3 class="mt-2 text-lg font-semibold leading-tight tracking-tight text-[#17191b]">Range Rover Sport</h3>
+                        <p class="mt-3 text-sm leading-6 text-[#66686d]">Преміальний позашляховик із комфортним салоном для міста та подорожей.</p>
+                        <ul class="mt-4 flex flex-wrap gap-3 text-xs text-[#66686d]">
+                            <li class="inline-flex items-center gap-1.5">
+                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-transmission"></use></svg>
+                                Автомат
+                            </li>
+                            <li class="inline-flex items-center gap-1.5">
+                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-seats"></use></svg>
+                                5 місць
+                            </li>
+                        </ul>
+                        <p class="mt-4 text-xl font-semibold text-[#111315]">300 $ <span class="text-xs font-normal text-[#66686d]">/ день</span></p>
+                        <details class="group mt-4 border-t border-[#dedbd4] pt-3">
+                            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-md py-2 text-sm font-medium text-[#111315] transition-colors hover:text-[#755a32] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32]">
+                                Характеристики
+                                <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"></path></svg>
+                            </summary>
+                            <dl class="grid grid-cols-2 gap-x-3 gap-y-2 pt-2 text-xs">
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Клас</dt><dd class="mt-1 font-medium text-[#17191b]">Преміальний SUV</dd></div>
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Коробка</dt><dd class="mt-1 font-medium text-[#17191b]">Автоматична</dd></div>
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Пасажирів</dt><dd class="mt-1 font-medium text-[#17191b]">5</dd></div>
+                            </dl>
+                        </details>
+                        <a class="mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#111315] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#c6a36b] hover:text-[#111315] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="booking.html" data-book-car>Забронювати</a>
+                    </div>
+                </article>
+
+                <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#dedbd4] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#c6a36b] hover:shadow-lg" data-availability-id="porsche">
+                    <figure class="relative aspect-[16/9] overflow-hidden bg-[#f3f0ea]">
+                        <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-4.png" alt="Porsche 911" loading="lazy" decoding="async">
+                        <span class="absolute right-3 top-3 rounded-full bg-[#c6a36b] px-3 py-1 text-[10px] font-semibold text-[#111315]">Спорт</span>
+                    </figure>
+                    <div class="flex flex-1 flex-col p-5">
+                        <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#66686d]">SPORTS COUPE</p>
+                        <h3 class="mt-2 text-lg font-semibold leading-tight tracking-tight text-[#17191b]">Porsche 911</h3>
+                        <p class="mt-3 text-sm leading-6 text-[#66686d]">Спортивне купе для яскравих поїздок і особливих подій.</p>
+                        <ul class="mt-4 flex flex-wrap gap-3 text-xs text-[#66686d]">
+                            <li class="inline-flex items-center gap-1.5">
+                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-transmission"></use></svg>
+                                Автомат
+                            </li>
+                            <li class="inline-flex items-center gap-1.5">
+                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-seats"></use></svg>
+                                2 місця
+                            </li>
+                        </ul>
+                        <p class="mt-4 text-xl font-semibold text-[#111315]">400 $ <span class="text-xs font-normal text-[#66686d]">/ день</span></p>
+                        <details class="group mt-4 border-t border-[#dedbd4] pt-3">
+                            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-md py-2 text-sm font-medium text-[#111315] transition-colors hover:text-[#755a32] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32]">
+                                Характеристики
+                                <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"></path></svg>
+                            </summary>
+                            <dl class="grid grid-cols-2 gap-x-3 gap-y-2 pt-2 text-xs">
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Клас</dt><dd class="mt-1 font-medium text-[#17191b]">Спортивне купе</dd></div>
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Коробка</dt><dd class="mt-1 font-medium text-[#17191b]">Автоматична</dd></div>
+                                <div class="border-t border-[#dedbd4] pt-2"><dt class="text-[#66686d]">Пасажирів</dt><dd class="mt-1 font-medium text-[#17191b]">2</dd></div>
+                            </dl>
+                        </details>
+                        <a class="mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#111315] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#c6a36b] hover:text-[#111315] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#755a32] focus-visible:ring-offset-2 focus-visible:ring-offset-white" href="booking.html" data-book-car>Забронювати</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section rentlux-process" id="process" aria-labelledby="process-title">
+        <div class="site-container">
+            <p class="section-label">ПРОСТО ТА ЗРУЧНО</p>
+            <h2 class="section-title" id="process-title">Як це працює</h2>
+
+            <div class="process-grid">
+                <article class="process-card">
+                    <span class="process-number">01</span>
+                    <h3 class="process-title">Оберіть автомобіль</h3>
+                    <p class="process-description">
+                        Знайдіть автомобіль, який відповідає вашим потребам.
+                    </p>
+                </article>
+
+                <article class="process-card">
+                    <span class="process-number">02</span>
+                    <h3 class="process-title">Залиште заявку</h3>
+                    <p class="process-description">
+                        Вкажіть дати оренди та контактну інформацію.
+                    </p>
+                </article>
+
+                <article class="process-card">
+                    <span class="process-number">03</span>
+                    <h3 class="process-title">Підтвердіть бронювання</h3>
+                    <p class="process-description">
+                        Узгодьте деталі та отримайте підтвердження.
+                    </p>
+                </article>
+
+                <article class="process-card">
+                    <span class="process-number">04</span>
+                    <h3 class="process-title">Насолоджуйтесь поїздкою</h3>
+                    <p class="process-description">
+                        Отримайте автомобіль у погодженому місці.
+                    </p>
+                </article>
+            </div>
+            <div class="rentlux-process-cta">
+                <a class="rentlux-process-button" href="#availability-search">Знайти автомобіль</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="concierge-section rentlux-concierge" id="concierge" aria-labelledby="concierge-title">
+        <div class="site-container concierge-content">
+            <figure class="concierge-image">
+                <img src="assets/images/concierge.png" alt="Темний автомобіль Maybach у студійному освітленні" loading="lazy" decoding="async">
+            </figure>
+
+            <div class="concierge-text">
+                <p class="section-label">RENTLUX CONCIERGE</p>
+                <h2 class="section-title" id="concierge-title">Більше, ніж просто оренда</h2>
+                <p class="concierge-description">
+                    Персональний супровід, оренда автомобіля з водієм
+                    та доставка за вашою адресою. Ми подбаємо про деталі,
+                    щоб ви могли зосередитися на головному.
+                </p>
+                <a class="button-primary" href="#contacts">Дізнатися більше</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section rentlux-testimonials" id="testimonials" aria-labelledby="testimonials-title">
+        <div class="site-container">
+            <p class="section-label">ВІДГУКИ КЛІЄНТІВ</p>
+            <h2 class="section-title" id="testimonials-title">Нам довіряють</h2>
+
+            <div class="testimonials-grid">
+                <article class="testimonial-card">
+                    <p class="stars" aria-label="5 з 5 зірок">★★★★★</p>
+                    <blockquote class="testimonial-text">
+                        Чудовий сервіс та автомобіль у відмінному стані.
+                        Усе було організовано швидко та професійно.
+                    </blockquote>
+                    <p class="testimonial-author">Олександр</p>
+                    <p class="testimonial-type">Клієнт RENTLUX</p>
+                </article>
+
+                <article class="testimonial-card">
+                    <p class="stars" aria-label="5 з 5 зірок">★★★★★</p>
+                    <blockquote class="testimonial-text">
+                        Зручне бронювання, приємна комунікація
+                        та повністю прозорі умови оренди.
+                    </blockquote>
+                    <p class="testimonial-author">Андрій</p>
+                    <p class="testimonial-type">Клієнт RENTLUX</p>
+                </article>
+
+                <article class="testimonial-card">
+                    <p class="stars" aria-label="5 з 5 зірок">★★★★★</p>
+                    <blockquote class="testimonial-text">
+                        Автомобіль доставили вчасно. Дуже комфортний
+                        досвід, обов'язково скористаюся ще раз.
+                    </blockquote>
+                    <p class="testimonial-author">Марія</p>
+                    <p class="testimonial-type">Клієнт RENTLUX</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section rentlux-cta" aria-labelledby="cta-title">
+        <div class="site-container cta-content">
+            <h2 class="cta-title" id="cta-title">Ваш наступний автомобіль вже чекає.</h2>
+            <p class="cta-description">
+                Оберіть автомобіль преміального класу для своєї наступної поїздки.
+            </p>
+            <a class="button-primary" href="#vehicles">Обрати автомобіль</a>
+        </div>
+    </section>
+    </main>
+
+    <footer class="footer rentlux-footer" id="contacts">
+        <div class="site-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a class="logo footer-logo py-2.5" href="#top">RENTLUX</a>
+                    <p class="footer-description">
+                        Преміальна платформа для пошуку,
+                        вибору та бронювання автомобілів.
+                    </p>
+                    <h2 class="footer-heading mt-5">Ми в соцмережах</h2>
+                    <ul class="flex items-center gap-2" aria-label="Соціальні мережі">
+                        <li>
+                            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70" role="img" aria-label="Instagram">
+                                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                    <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none"></circle>
+                                </svg>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70" role="img" aria-label="Facebook">
+                                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M13.4 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.7-4.5 4.7V10H6.7v3h2.8v8h3.9Z"></path>
+                                </svg>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70" role="img" aria-label="Telegram">
+                                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m21 3-7.5 18-3.7-7.8L2 9.5 21 3Z"></path>
+                                    <path d="m9.8 13.2 5-4.5"></path>
+                                </svg>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <nav class="footer-column" aria-label="Навігація у підвалі">
+                    <h2 class="footer-heading">Навігація</h2>
+                    <a class="inline-flex min-h-11 items-center" href="#vehicles">Автомобілі</a>
+                    <a class="inline-flex min-h-11 items-center" href="#process">Послуги</a>
+                    <a class="inline-flex min-h-11 items-center" href="#concierge">Консьєрж</a>
+                    <a class="inline-flex min-h-11 items-center" href="#benefits">Про нас</a>
+                </nav>
+
+                <div class="footer-column">
+                    <h2 class="footer-heading">Інформація</h2>
+                    <span>FAQ</span>
+                    <span>Умови оренди</span>
+                    <span>Політика конфіденційності</span>
+                </div>
+
+                <div class="footer-column">
+                    <h2 class="footer-heading">Контакти</h2>
+                    <address>
+                        <a class="inline-flex min-h-11 items-center" href="tel:+380989233387">+38 (098) 92 333 87</a>
+                        <a class="inline-flex min-h-11 items-center" href="mailto:info@rentlux.ua">info@rentlux.ua</a>
+                        <span>Львів, Україна</span>
+                    </address>
+                </div>
+            </div>
+
+            <p class="footer-bottom">
+                © 2026 RENTLUX. Усі права захищені.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/availability-data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>
