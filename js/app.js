@@ -168,3 +168,113 @@ if (availabilityForm) {
         window.location.href = bookingUrl(carId);
     });
 }
+
+const testimonialsSlider = document.querySelector(".rentlux-testimonials-swiper");
+
+if (testimonialsSlider) {
+    if (typeof window.Swiper !== "function") {
+        console.error("Swiper v11 failed to load; the testimonials slider was not initialized.");
+    } else {
+        const testimonialsWrapper = testimonialsSlider.querySelector(".swiper-wrapper");
+        const originalSlides = Array.from(testimonialsWrapper.children);
+
+        // Reuse the reviews as loop buffers so the three-card desktop view can loop.
+        originalSlides.forEach((slide) => {
+            const loopCopy = slide.cloneNode(true);
+
+            testimonialsWrapper.append(loopCopy);
+        });
+
+        const testimonialsSwiper = new window.Swiper(testimonialsSlider, {
+            slidesPerView: 1,
+            slidesPerGroup: 2,
+            spaceBetween: 20,
+            loop: true,
+            watchSlidesProgress: true,
+            autoplay: {
+                delay: 3500,
+                pauseOnMouseEnter: true,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                prevEl: ".rentlux-testimonials-prev",
+                nextEl: ".rentlux-testimonials-next",
+            },
+            pagination: {
+                el: ".rentlux-testimonials-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                },
+            },
+            a11y: {
+                containerRoleDescriptionMessage: "карусель",
+                nextSlideMessage: "Наступний відгук",
+                paginationBulletMessage: "Перейти до відгуку {{index}}",
+                prevSlideMessage: "Попередній відгук",
+            },
+        });
+        const updateSlideVisibility = () => {
+            window.requestAnimationFrame(() => {
+                testimonialsSlider.querySelectorAll(".swiper-slide").forEach((slide) => {
+                    slide.setAttribute(
+                        "aria-hidden",
+                        String(!slide.classList.contains("swiper-slide-visible")),
+                    );
+                });
+            });
+        };
+
+        testimonialsSwiper.on("slideChange", updateSlideVisibility);
+        testimonialsSwiper.on("resize", updateSlideVisibility);
+        updateSlideVisibility();
+    }
+}
+
+const vehicleGalleryItems = document.querySelectorAll('[data-fancybox="rentlux-gallery"]');
+
+if (vehicleGalleryItems.length > 0) {
+    if (typeof window.Fancybox?.bind !== "function") {
+        console.error("Fancybox v5 failed to load; the vehicle gallery was not initialized.");
+    } else {
+        window.Fancybox.bind('[data-fancybox="rentlux-gallery"]', {
+            Carousel: {
+                transition: "fade",
+            },
+            Images: {
+                Panzoom: {
+                    maxScale: 3,
+                },
+            },
+        });
+    }
+}
+
+const typedText = document.querySelector("#typed-text");
+
+if (typedText) {
+    if (typeof window.Typed !== "function") {
+        console.error("Typed.js failed to load; the Hero text animation was not initialized.");
+    } else {
+        new window.Typed(typedText, {
+            strings: [
+                "Автомобілі преміального класу",
+                "Свобода руху без компромісів",
+                "Ваш комфорт — наш пріоритет",
+            ],
+            typeSpeed: 45,
+            backSpeed: 24,
+            backDelay: 1800,
+            startDelay: 300,
+            loop: true,
+            showCursor: true,
+            cursorChar: "|",
+            smartBackspace: true,
+        });
+    }
+}
