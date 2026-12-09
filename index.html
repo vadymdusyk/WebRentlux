@@ -4,10 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RENTLUX — Преміальна оренда автомобілів</title>
+    <meta name="description" content="Оренда автомобілів преміального класу у RENTLUX. Оберіть авто для подорожей, бізнесу та особливих подій і перевірте доступність за містом та датами.">
+    <link rel="canonical" href="https://rentlux-one.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:title" content="RENTLUX — Преміальна оренда автомобілів">
+    <meta property="og:description" content="Оренда автомобілів преміального класу для подорожей, бізнесу та особливих подій.">
+    <meta property="og:url" content="https://rentlux-one.vercel.app/">
+    <meta property="og:image" content="https://rentlux-one.vercel.app/assets/images/concierge.png">
+    <meta property="og:image:width" content="1359">
+    <meta property="og:image:height" content="768">
+    <meta property="og:image:alt" content="Темний автомобіль Maybach у студійному освітленні">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/tailwind-built.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
     <link rel="stylesheet" href="css/style.css">
@@ -79,9 +92,10 @@
             </div>
 
             <figure class="hero-image">
-                <div class="image-placeholder" role="img" aria-label="Зображення преміального автомобіля">
-                    PREMIUM CAR IMAGE
-                </div>
+                <picture class="image-placeholder">
+                    <source srcset="assets/images/hero.avif" type="image/avif">
+                    <img class="hero-image-content" src="assets/images/hero.png" width="548" height="244" alt="BMW на тлі гір" fetchpriority="high" decoding="async">
+                </picture>
             </figure>
         </div>
     </section>
@@ -91,7 +105,7 @@
             <form class="search-box rentlux-search-box" id="availability-search" aria-label="Фільтр доступності автомобілів" aria-controls="availability-results">
                 <label class="search-item rentlux-search-item flex flex-col justify-center" for="pickup-city">
                     <span class="search-label">Місто отримання</span>
-                    <select class="rentlux-search-control mt-1 min-h-11 w-full rounded-md border px-3 text-sm font-semibold focus-visible:outline-none" id="pickup-city" name="city" required>
+                    <select class="rentlux-search-control mt-1 min-h-11 w-full rounded-md border px-3 text-sm font-semibold" id="pickup-city" name="city" required>
                         <option value="Львів">Львів</option>
                         <option value="Київ">Київ</option>
                         <option value="Харків">Харків</option>
@@ -104,12 +118,12 @@
 
                 <label class="search-item rentlux-search-item flex flex-col justify-center" for="pickup-date">
                     <span class="search-label">Дата отримання</span>
-                    <input class="rentlux-search-control mt-1 min-h-11 w-full rounded-md border px-3 text-sm font-semibold focus-visible:outline-none" id="pickup-date" name="pickup-date" type="date" required>
+                    <input class="rentlux-search-control mt-1 min-h-11 w-full rounded-md border px-3 text-sm font-semibold" id="pickup-date" name="pickup-date" type="date" required>
                 </label>
 
                 <label class="search-item rentlux-search-item flex flex-col justify-center" for="return-date">
                     <span class="search-label">Дата повернення</span>
-                    <input class="rentlux-search-control mt-1 min-h-11 w-full rounded-md border px-3 text-sm font-semibold focus-visible:outline-none" id="return-date" name="return-date" type="date" required>
+                    <input class="rentlux-search-control mt-1 min-h-11 w-full rounded-md border px-3 text-sm font-semibold" id="return-date" name="return-date" type="date" required>
                 </label>
 
                 <button class="search-button rentlux-search-button" type="submit">Знайти автомобіль</button>
@@ -200,7 +214,10 @@
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#dedbd4] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#c6a36b] hover:shadow-lg" data-availability-id="s-class">
                     <figure class="relative aspect-[16/9] overflow-hidden bg-[#f3f0ea]">
-                        <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-1.png" alt="Mercedes-Benz S-Class" loading="lazy" decoding="async">
+                        <picture class="block h-full w-full">
+                            <source srcset="assets/images/car-1.avif" type="image/avif">
+                            <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-1.png" width="260" height="140" alt="Mercedes-Benz S-Class" loading="lazy" decoding="async">
+                        </picture>
                         <span class="absolute right-3 top-3 rounded-full bg-[#c6a36b] px-3 py-1 text-[10px] font-semibold text-[#111315]">Флагман</span>
                     </figure>
                     <div class="flex flex-1 flex-col p-5">
@@ -235,7 +252,10 @@
 
                 <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#dedbd4] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#c6a36b] hover:shadow-lg" data-availability-id="x5">
                     <figure class="relative aspect-[16/9] overflow-hidden bg-[#f3f0ea]">
-                        <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-2.png" alt="BMW X5" loading="lazy" decoding="async">
+                        <picture class="block h-full w-full">
+                            <source srcset="assets/images/car-2.avif" type="image/avif">
+                            <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-2.png" width="260" height="140" alt="BMW X5" loading="lazy" decoding="async">
+                        </picture>
                         <span class="absolute right-3 top-3 rounded-full bg-[#c6a36b] px-3 py-1 text-[10px] font-semibold text-[#111315]">SUV</span>
                     </figure>
                     <div class="flex flex-1 flex-col p-5">
@@ -270,7 +290,10 @@
 
                 <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#dedbd4] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#c6a36b] hover:shadow-lg" data-availability-id="range-rover">
                     <figure class="relative aspect-[16/9] overflow-hidden bg-[#f3f0ea]">
-                        <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-3.png" alt="Range Rover Sport" loading="lazy" decoding="async">
+                        <picture class="block h-full w-full">
+                            <source srcset="assets/images/car-3.avif" type="image/avif">
+                            <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-3.png" width="260" height="140" alt="Range Rover Sport" loading="lazy" decoding="async">
+                        </picture>
                         <span class="absolute right-3 top-3 rounded-full bg-[#c6a36b] px-3 py-1 text-[10px] font-semibold text-[#111315]">Преміум</span>
                     </figure>
                     <div class="flex flex-1 flex-col p-5">
@@ -305,7 +328,10 @@
 
                 <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#dedbd4] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#c6a36b] hover:shadow-lg" data-availability-id="porsche">
                     <figure class="relative aspect-[16/9] overflow-hidden bg-[#f3f0ea]">
-                        <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-4.png" alt="Porsche 911" loading="lazy" decoding="async">
+                        <picture class="block h-full w-full">
+                            <source srcset="assets/images/car-4.avif" type="image/avif">
+                            <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/images/car-4.png" width="260" height="140" alt="Porsche 911" loading="lazy" decoding="async">
+                        </picture>
                         <span class="absolute right-3 top-3 rounded-full bg-[#c6a36b] px-3 py-1 text-[10px] font-semibold text-[#111315]">Спорт</span>
                     </figure>
                     <div class="flex flex-1 flex-col p-5">
@@ -458,19 +484,31 @@
 
             <div class="rentlux-gallery-grid">
                 <a class="rentlux-gallery-item" href="assets/images/car-1.png" data-fancybox="rentlux-gallery" data-caption="Mercedes-Benz S-Class — флагманський седан для ділових поїздок і комфортних подорожей." aria-label="Відкрити фото Mercedes-Benz S-Class у збільшеному перегляді">
-                    <img src="assets/images/car-1.png" alt="Mercedes-Benz S-Class" loading="lazy" decoding="async">
+                    <picture>
+                        <source srcset="assets/images/car-1.avif" type="image/avif">
+                        <img src="assets/images/car-1.png" width="260" height="140" alt="Mercedes-Benz S-Class" loading="lazy" decoding="async">
+                    </picture>
                     <span class="rentlux-gallery-caption">Mercedes-Benz S-Class</span>
                 </a>
                 <a class="rentlux-gallery-item" href="assets/images/car-2.png" data-fancybox="rentlux-gallery" data-caption="BMW X5 — просторий преміальний SUV для комфортних поїздок містом і за його межами." aria-label="Відкрити фото BMW X5 у збільшеному перегляді">
-                    <img src="assets/images/car-2.png" alt="BMW X5" loading="lazy" decoding="async">
+                    <picture>
+                        <source srcset="assets/images/car-2.avif" type="image/avif">
+                        <img src="assets/images/car-2.png" width="260" height="140" alt="BMW X5" loading="lazy" decoding="async">
+                    </picture>
                     <span class="rentlux-gallery-caption">BMW X5</span>
                 </a>
                 <a class="rentlux-gallery-item" href="assets/images/car-3.png" data-fancybox="rentlux-gallery" data-caption="Range Rover Sport — преміальний позашляховик із комфортним салоном для міста та подорожей." aria-label="Відкрити фото Range Rover Sport у збільшеному перегляді">
-                    <img src="assets/images/car-3.png" alt="Range Rover Sport" loading="lazy" decoding="async">
+                    <picture>
+                        <source srcset="assets/images/car-3.avif" type="image/avif">
+                        <img src="assets/images/car-3.png" width="260" height="140" alt="Range Rover Sport" loading="lazy" decoding="async">
+                    </picture>
                     <span class="rentlux-gallery-caption">Range Rover Sport</span>
                 </a>
                 <a class="rentlux-gallery-item" href="assets/images/car-4.png" data-fancybox="rentlux-gallery" data-caption="Porsche 911 — спортивне купе для яскравих поїздок і особливих подій." aria-label="Відкрити фото Porsche 911 у збільшеному перегляді">
-                    <img src="assets/images/car-4.png" alt="Porsche 911" loading="lazy" decoding="async">
+                    <picture>
+                        <source srcset="assets/images/car-4.avif" type="image/avif">
+                        <img src="assets/images/car-4.png" width="260" height="140" alt="Porsche 911" loading="lazy" decoding="async">
+                    </picture>
                     <span class="rentlux-gallery-caption">Porsche 911</span>
                 </a>
             </div>
@@ -524,7 +562,10 @@
     <section class="concierge-section rentlux-concierge" id="concierge" aria-labelledby="concierge-title">
         <div class="site-container concierge-content">
             <figure class="concierge-image">
-                <img src="assets/images/concierge.png" alt="Темний автомобіль Maybach у студійному освітленні" loading="lazy" decoding="async">
+                <picture>
+                    <source srcset="assets/images/concierge.avif" type="image/avif">
+                    <img src="assets/images/concierge.png" width="1359" height="768" alt="Темний автомобіль Maybach у студійному освітленні" loading="lazy" decoding="async">
+                </picture>
             </figure>
 
             <div class="concierge-text">
@@ -545,10 +586,10 @@
             <p class="section-label">ВІДГУКИ КЛІЄНТІВ</p>
             <h2 class="section-title" id="testimonials-title">Нам довіряють</h2>
 
-            <div class="swiper rentlux-testimonials-swiper" aria-label="Відгуки клієнтів">
+            <div class="swiper rentlux-testimonials-swiper" id="rentlux-testimonials-swiper" aria-label="Відгуки клієнтів">
                 <div class="swiper-wrapper">
                     <article class="testimonial-card swiper-slide">
-                        <p class="stars" aria-label="5 з 5 зірок">★★★★★</p>
+                        <p class="stars"><span class="sr-only">Рейтинг: 5 з 5 зірок</span><span aria-hidden="true">★★★★★</span></p>
                         <blockquote class="testimonial-text">
                             Чудовий сервіс та автомобіль у відмінному стані.
                             Усе було організовано швидко та професійно.
@@ -558,7 +599,7 @@
                     </article>
 
                     <article class="testimonial-card swiper-slide">
-                        <p class="stars" aria-label="5 з 5 зірок">★★★★★</p>
+                        <p class="stars"><span class="sr-only">Рейтинг: 5 з 5 зірок</span><span aria-hidden="true">★★★★★</span></p>
                         <blockquote class="testimonial-text">
                             Зручне бронювання, приємна комунікація
                             та повністю прозорі умови оренди.
@@ -568,7 +609,7 @@
                     </article>
 
                     <article class="testimonial-card swiper-slide">
-                        <p class="stars" aria-label="5 з 5 зірок">★★★★★</p>
+                        <p class="stars"><span class="sr-only">Рейтинг: 5 з 5 зірок</span><span aria-hidden="true">★★★★★</span></p>
                         <blockquote class="testimonial-text">
                             Автомобіль доставили вчасно. Дуже комфортний
                             досвід, обов'язково скористаюся ще раз.
@@ -592,6 +633,9 @@
                     </button>
                 </div>
             </div>
+            <button class="rentlux-testimonials-autoplay" id="rentlux-testimonials-autoplay" type="button" aria-controls="rentlux-testimonials-swiper" aria-pressed="false">
+                <span>Увімкнути автоперегляд</span>
+            </button>
         </div>
     </section>
 

@@ -177,6 +177,8 @@ if (testimonialsSlider) {
     } else {
         const testimonialsWrapper = testimonialsSlider.querySelector(".swiper-wrapper");
         const originalSlides = Array.from(testimonialsWrapper.children);
+        const autoplayToggle = document.querySelector("#rentlux-testimonials-autoplay");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
         // Reuse the reviews as loop buffers so the three-card desktop view can loop.
         originalSlides.forEach((slide) => {
@@ -189,9 +191,11 @@ if (testimonialsSlider) {
             slidesPerView: 1,
             slidesPerGroup: 2,
             spaceBetween: 20,
+            speed: reducedMotion.matches ? 0 : 300,
             loop: true,
             watchSlidesProgress: true,
             autoplay: {
+                enabled: !reducedMotion.matches,
                 delay: 3500,
                 pauseOnMouseEnter: true,
                 disableOnInteraction: false,
@@ -219,6 +223,33 @@ if (testimonialsSlider) {
                 prevSlideMessage: "Попередній відгук",
             },
         });
+        const updateAutoplayToggle = () => {
+            const isRunning = testimonialsSwiper.autoplay.running;
+            const label = autoplayToggle?.querySelector("span");
+
+            if (autoplayToggle && label) {
+                autoplayToggle.setAttribute("aria-pressed", String(isRunning));
+                label.textContent = isRunning
+                    ? "Зупинити автоперегляд"
+                    : "Увімкнути автоперегляд";
+            }
+        };
+        autoplayToggle?.addEventListener("click", () => {
+            if (testimonialsSwiper.autoplay.running) {
+                testimonialsSwiper.autoplay.stop();
+            } else {
+                testimonialsSwiper.autoplay.start();
+            }
+
+            updateAutoplayToggle();
+        });
+        reducedMotion.addEventListener("change", (event) => {
+            if (event.matches && testimonialsSwiper.autoplay.running) {
+                testimonialsSwiper.autoplay.stop();
+                updateAutoplayToggle();
+            }
+        });
+        updateAutoplayToggle();
         const updateSlideVisibility = () => {
             window.requestAnimationFrame(() => {
                 testimonialsSlider.querySelectorAll(".swiper-slide").forEach((slide) => {
@@ -261,20 +292,36 @@ if (typedText) {
     if (typeof window.Typed !== "function") {
         console.error("Typed.js failed to load; the Hero text animation was not initialized.");
     } else {
-        new window.Typed(typedText, {
-            strings: [
-                "Автомобілі преміального класу",
-                "Свобода руху без компромісів",
-                "Ваш комфорт — наш пріоритет",
-            ],
-            typeSpeed: 45,
-            backSpeed: 24,
-            backDelay: 1800,
-            startDelay: 300,
-            loop: true,
-            showCursor: true,
-            cursorChar: "|",
-            smartBackspace: true,
-        });
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let typedInstance = null;
+        const updateTypedMotion = () => {
+            if (reducedMotion.matches) {
+                typedInstance?.destroy();
+                typedInstance = null;
+                typedText.textContent = "Автомобілі преміального класу";
+                return;
+            }
+
+            if (!typedInstance) {
+                typedInstance = new window.Typed(typedText, {
+                    strings: [
+                        "Автомобілі преміального класу",
+                        "Свобода руху без компромісів",
+                        "Ваш комфорт — наш пріоритет",
+                    ],
+                    typeSpeed: 45,
+                    backSpeed: 24,
+                    backDelay: 1800,
+                    startDelay: 300,
+                    loop: true,
+                    showCursor: true,
+                    cursorChar: "|",
+                    smartBackspace: true,
+                });
+            }
+        };
+
+        updateTypedMotion();
+        reducedMotion.addEventListener("change", updateTypedMotion);
     }
 }

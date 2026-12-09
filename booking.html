@@ -4,10 +4,24 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Оформлення бронювання — RENTLUX</title>
+        <meta name="description" content="Перевірте дані обраного автомобіля та підготуйте демонстраційну заявку на оренду RENTLUX. Форма не надсилає дані менеджеру.">
+        <meta name="robots" content="noindex,follow">
+        <link rel="canonical" href="https://rentlux-one.vercel.app/booking.html">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="uk_UA">
+        <meta property="og:title" content="Оформлення бронювання — RENTLUX">
+        <meta property="og:description" content="Перевірте дані автомобіля та підготуйте демонстраційну заявку на оренду.">
+        <meta property="og:url" content="https://rentlux-one.vercel.app/booking.html">
+        <meta property="og:image" content="https://rentlux-one.vercel.app/assets/images/concierge.png">
+        <meta property="og:image:width" content="1359">
+        <meta property="og:image:height" content="768">
+        <meta property="og:image:alt" content="Темний автомобіль Maybach у студійному освітленні">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="css/tailwind-built.css">
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
@@ -34,7 +48,10 @@
                 <div class="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8" id="booking-content" hidden>
                     <article class="overflow-hidden rounded-2xl border border-[#dedbd4] bg-white shadow-sm">
                         <figure class="aspect-[16/10] overflow-hidden bg-[#f3f0ea]">
-                            <img class="h-full w-full object-cover" id="booking-car-image" alt="Фото вибраного автомобіля" loading="eager" fetchpriority="high" decoding="async">
+                            <picture class="block h-full w-full">
+                                <source id="booking-car-image-avif" type="image/avif">
+                                <img class="h-full w-full object-cover" id="booking-car-image" width="260" height="140" alt="Фото вибраного автомобіля" loading="eager" fetchpriority="high" decoding="async">
+                            </picture>
                         </figure>
                         <div class="p-5 md:p-7">
                             <p class="font-mono text-xs uppercase tracking-[0.16em] text-[#66686d]" id="booking-car-category"></p>
@@ -101,10 +118,10 @@
                             <div>
                                 <label class="block" for="driver-license">
                                     <span class="mb-1.5 block text-sm font-medium text-[#17191b]">Фото посвідчення водія</span>
-                                    <input class="block min-h-11 w-full rounded-lg border border-[#dedbd4] bg-white px-3 py-2 text-sm text-[#17191b] file:mr-3 file:min-h-9 file:rounded-md file:border-0 file:bg-[#f3f0ea] file:px-3 file:font-medium" id="driver-license" type="file" accept="image/jpeg,image/png,image/webp" autocomplete="off" required>
+                                    <input class="block min-h-11 w-full rounded-lg border border-[#dedbd4] bg-white px-3 py-2 text-sm text-[#17191b] file:mr-3 file:min-h-9 file:rounded-md file:border-0 file:bg-[#f3f0ea] file:px-3 file:font-medium" id="driver-license" type="file" accept="image/jpeg,image/png,image/webp" autocomplete="off" aria-describedby="license-help license-error" aria-invalid="false" required>
                                 </label>
-                                <p class="mt-1.5 text-xs leading-5 text-[#66686d]">JPG, PNG або WEBP, до 5 МБ. У демо-режимі фото не завантажується на сервер.</p>
-                                <p class="mt-1 text-xs text-red-700" id="license-error" role="alert"></p>
+                                <p class="mt-1.5 text-xs leading-5 text-[#66686d]" id="license-help">JPG, PNG або WEBP, до 5 МБ. У демо-режимі фото не завантажується на сервер.</p>
+                                <p class="mt-1 text-xs text-red-700" id="license-error" role="alert" hidden></p>
                                 <figure class="mt-3 hidden overflow-hidden rounded-lg border border-[#dedbd4]" id="license-preview">
                                     <img class="max-h-56 w-full object-contain" id="license-preview-image" alt="Попередній перегляд фото посвідчення водія" loading="lazy" decoding="async">
                                 </figure>

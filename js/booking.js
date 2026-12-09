@@ -26,11 +26,14 @@ if (!car || !availability.isAvailable(carId, city, pickupDate, returnDate)) {
     const confirmation = document.querySelector("#booking-confirmation");
     const confirmationMessage = document.querySelector("#confirmation-message");
     const bookingAvailabilityStatus = document.querySelector("#booking-availability-status");
+    const bookingCarImage = document.querySelector("#booking-car-image");
+    const bookingCarImageAvif = document.querySelector("#booking-car-image-avif");
     let previewUrl = null;
 
     bookingContent.hidden = false;
-    document.querySelector("#booking-car-image").src = car.image;
-    document.querySelector("#booking-car-image").alt = car.alt;
+    bookingCarImageAvif.srcset = car.imageAvif;
+    bookingCarImage.src = car.image;
+    bookingCarImage.alt = car.alt;
     document.querySelector("#booking-car-category").textContent = car.category;
     document.querySelector("#booking-car-name").textContent = car.name;
     document.querySelector("#booking-car-description").textContent = car.description;
@@ -54,10 +57,16 @@ if (!car || !availability.isAvailable(carId, city, pickupDate, returnDate)) {
         licensePreview.classList.add("hidden");
     };
 
+    const setLicenseError = (message) => {
+        licenseError.textContent = message;
+        licenseError.hidden = !message;
+        licenseInput.setAttribute("aria-invalid", String(Boolean(message)));
+    };
+
     licenseInput.addEventListener("change", () => {
         clearPreview();
         licenseInput.setCustomValidity("");
-        licenseError.textContent = "";
+        setLicenseError("");
 
         const file = licenseInput.files[0];
 
@@ -75,7 +84,7 @@ if (!car || !availability.isAvailable(carId, city, pickupDate, returnDate)) {
                 : "Розмір фото не має перевищувати 5 МБ.";
 
             licenseInput.setCustomValidity(message);
-            licenseError.textContent = message;
+            setLicenseError(message);
             return;
         }
 
@@ -111,7 +120,7 @@ if (!car || !availability.isAvailable(carId, city, pickupDate, returnDate)) {
     confirmation.addEventListener("close", () => {
         form.reset();
         licenseInput.setCustomValidity("");
-        licenseError.textContent = "";
+        setLicenseError("");
         clearPreview();
     });
 

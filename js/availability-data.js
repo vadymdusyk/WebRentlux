@@ -8,6 +8,7 @@
         "s-class": {
             name: "Mercedes-Benz S-Class",
             image: "assets/images/car-1.png",
+            imageAvif: "assets/images/car-1.avif",
             alt: "Mercedes-Benz S-Class",
             category: "LUXURY SEDAN",
             price: "350 $ / день",
@@ -23,6 +24,7 @@
         x5: {
             name: "BMW X5",
             image: "assets/images/car-2.png",
+            imageAvif: "assets/images/car-2.avif",
             alt: "BMW X5",
             category: "PREMIUM SUV",
             price: "220 $ / день",
@@ -38,6 +40,7 @@
         "range-rover": {
             name: "Range Rover Sport",
             image: "assets/images/car-3.png",
+            imageAvif: "assets/images/car-3.avif",
             alt: "Range Rover Sport",
             category: "PREMIUM SUV",
             price: "300 $ / день",
@@ -53,6 +56,7 @@
         porsche: {
             name: "Porsche 911",
             image: "assets/images/car-4.png",
+            imageAvif: "assets/images/car-4.avif",
             alt: "Porsche 911",
             category: "SPORTS COUPE",
             price: "400 $ / день",

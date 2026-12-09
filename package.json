@@ -1,5 +1,9 @@
 {
+  "scripts": {
+    "build:css": "tailwindcss -c ./tailwind.config.cjs -i ./css/tailwind.input.css -o ./css/tailwind-built.css --minify"
+  },
   "devDependencies": {
-    "prettier-plugin-tailwindcss": "^0.8.1"
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "3.4.17"
   }
 }
