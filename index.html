@@ -341,6 +341,116 @@
         </div>
     </section>
 
+    <section class="rentlux-calculator" id="rent-calculator" aria-labelledby="rentlux-calculator-title">
+        <div class="site-container">
+            <div class="rentlux-calculator-heading">
+                <p class="section-label">ПЛАНУВАННЯ ОРЕНДИ</p>
+                <h2 class="section-title" id="rentlux-calculator-title">Калькулятор вартості</h2>
+                <p class="rentlux-calculator-intro">
+                    Оберіть автомобіль, тривалість і додаткові послуги, щоб побачити орієнтовну суму.
+                </p>
+            </div>
+
+            <div class="rentlux-calculator-layout">
+                <form class="rentlux-calculator-form" id="rentlux-calculator-form" aria-label="Розрахунок вартості оренди" novalidate>
+                    <div class="rentlux-calculator-fields">
+                        <label class="rentlux-calculator-field" for="rentlux-calculator-car">
+                            <span class="rentlux-calculator-label">Автомобіль</span>
+                            <select class="rentlux-calculator-control" id="rentlux-calculator-car" name="car" required aria-describedby="rentlux-calculator-car-error">
+                                <option value="">Оберіть автомобіль</option>
+                            </select>
+                            <span class="rentlux-calculator-error" id="rentlux-calculator-car-error" aria-live="polite" hidden></span>
+                        </label>
+
+                        <label class="rentlux-calculator-field" for="rentlux-calculator-days">
+                            <span class="rentlux-calculator-label">Кількість днів</span>
+                            <input class="rentlux-calculator-control" id="rentlux-calculator-days" name="days" type="number" min="1" max="365" step="1" value="1" inputmode="numeric" required aria-describedby="rentlux-calculator-days-help rentlux-calculator-days-error">
+                            <span class="rentlux-calculator-help" id="rentlux-calculator-days-help">Від 1 до 365 повних днів.</span>
+                            <span class="rentlux-calculator-error" id="rentlux-calculator-days-error" aria-live="polite" hidden></span>
+                        </label>
+
+                        <label class="rentlux-calculator-field rentlux-calculator-field-wide" for="rentlux-calculator-type">
+                            <span class="rentlux-calculator-label">Тип оренди</span>
+                            <select class="rentlux-calculator-control" id="rentlux-calculator-type" name="rental-type" required aria-describedby="rentlux-calculator-type-help rentlux-calculator-type-error">
+                                <option value="daily">Стандартна</option>
+                                <option value="long-term">Довгострокова</option>
+                            </select>
+                            <span class="rentlux-calculator-help" id="rentlux-calculator-type-help"></span>
+                            <span class="rentlux-calculator-error" id="rentlux-calculator-type-error" aria-live="polite" hidden></span>
+                        </label>
+                    </div>
+
+                    <fieldset class="rentlux-calculator-extras">
+                        <legend class="rentlux-calculator-label">Додаткові послуги <span class="rentlux-calculator-demo-tag">демо-тарифи</span></legend>
+                        <label class="rentlux-calculator-extra" for="rentlux-calculator-extra-driver">
+                            <input id="rentlux-calculator-extra-driver" name="extras" type="checkbox" value="additional-driver" data-calculator-extra="additional-driver">
+                            <span class="rentlux-calculator-extra-copy">
+                                <span class="rentlux-calculator-extra-name">Додатковий водій</span>
+                                <span class="rentlux-calculator-extra-price" data-calculator-extra-price="additional-driver">Демо-ціна</span>
+                            </span>
+                        </label>
+                        <label class="rentlux-calculator-extra" for="rentlux-calculator-extra-seat">
+                            <input id="rentlux-calculator-extra-seat" name="extras" type="checkbox" value="child-seat" data-calculator-extra="child-seat">
+                            <span class="rentlux-calculator-extra-copy">
+                                <span class="rentlux-calculator-extra-name">Дитяче крісло</span>
+                                <span class="rentlux-calculator-extra-price" data-calculator-extra-price="child-seat">Демо-ціна</span>
+                            </span>
+                        </label>
+                        <label class="rentlux-calculator-extra" for="rentlux-calculator-extra-delivery">
+                            <input id="rentlux-calculator-extra-delivery" name="extras" type="checkbox" value="delivery" data-calculator-extra="delivery">
+                            <span class="rentlux-calculator-extra-copy">
+                                <span class="rentlux-calculator-extra-name">Доставка автомобіля</span>
+                                <span class="rentlux-calculator-extra-price" data-calculator-extra-price="delivery">Демо-ціна</span>
+                            </span>
+                        </label>
+                    </fieldset>
+
+                    <div class="rentlux-calculator-actions">
+                        <button class="rentlux-calculator-reset" id="rentlux-calculator-reset" type="button">Скинути вибір</button>
+                        <a class="rentlux-calculator-search" href="#availability-search">Перейти до пошуку авто</a>
+                    </div>
+                </form>
+
+                <aside class="rentlux-calculator-summary" aria-labelledby="rentlux-calculator-summary-title">
+                    <p class="rentlux-calculator-summary-label">ВАША ОРІЄНТОВНА ВАРТІСТЬ</p>
+                    <h3 class="rentlux-calculator-summary-title" id="rentlux-calculator-summary-title">Розрахунок оренди</h3>
+                    <dl class="rentlux-calculator-breakdown">
+                        <div>
+                            <dt>Автомобіль</dt>
+                            <dd id="rentlux-calculator-result-car">—</dd>
+                        </div>
+                        <div>
+                            <dt>Тариф за день</dt>
+                            <dd id="rentlux-calculator-result-rate">—</dd>
+                        </div>
+                        <div>
+                            <dt>Кількість днів</dt>
+                            <dd id="rentlux-calculator-result-days">—</dd>
+                        </div>
+                        <div>
+                            <dt>Оренда до знижки</dt>
+                            <dd id="rentlux-calculator-result-base">—</dd>
+                        </div>
+                        <div>
+                            <dt>Додаткові послуги</dt>
+                            <dd id="rentlux-calculator-result-extras">—</dd>
+                        </div>
+                        <div class="rentlux-calculator-discount-row">
+                            <dt>Демонстраційна знижка</dt>
+                            <dd id="rentlux-calculator-result-discount">—</dd>
+                        </div>
+                    </dl>
+                    <div class="rentlux-calculator-total">
+                        <span>Разом</span>
+                        <output id="rentlux-calculator-total" for="rentlux-calculator-car rentlux-calculator-days rentlux-calculator-type">—</output>
+                    </div>
+                    <p class="rentlux-calculator-message" id="rentlux-calculator-message" role="status" aria-live="polite" aria-atomic="true">Оберіть автомобіль, щоб виконати розрахунок.</p>
+                    <p class="rentlux-calculator-demo-note">Ціни додаткових послуг і знижка довгострокової оренди — демонстраційні та не є тарифами RENTLUX.</p>
+                </aside>
+            </div>
+        </div>
+    </section>
+
     <section class="rentlux-gallery" id="gallery" aria-labelledby="gallery-title">
         <div class="site-container">
             <p class="section-label">ГАЛЕРЕЯ АВТОМОБІЛІВ</p>
@@ -626,6 +736,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
     <script src="js/availability-data.js" defer></script>
+    <script src="js/widget.js" defer></script>
     <script src="js/app.js" defer></script>
     <script src="js/validation.js" defer></script>
 </body>
